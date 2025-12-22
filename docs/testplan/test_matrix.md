@@ -202,13 +202,25 @@ PASS=0
 FAIL=0
 
 run_test() {
-    echo "Running $1..."
-    if iverilog -o sim/$1 $2 $3 && vvp sim/$1 | grep "PASS"; then
-        ((PASS++))
-        echo "✓ $1 PASSED"
+    local test_name=$1
+    local src_files=$2
+    local tb_file=$3
+    
+    echo "Running $test_name..."
+    
+    # Compile
+    if iverilog -o sim/$test_name $src_files $tb_file; then
+        # Simulate
+        if vvp sim/$test_name; then
+            ((PASS++))
+            echo "✓ $test_name PASSED"
+        else
+            ((FAIL++))
+            echo "✗ $test_name FAILED (simulation)"
+        fi
     else
         ((FAIL++))
-        echo "✗ $1 FAILED"
+        echo "✗ $test_name FAILED (compilation)"
     fi
 }
 
@@ -216,13 +228,17 @@ run_test() {
 run_test "timer_test" "src/timer/wm_timer.v" "tb/unit/timer_tb.v"
 run_test "controller_test" "src/controller/wm_controller.v" "tb/unit/controller_tb.v"
 
-# Integration tests
-run_test "system_test" "src/*/*.v" "tb/system/wm_system_tb.v"
+# Integration tests - use explicit file paths
+SRC_FILES="src/timer/wm_timer.v src/controller/wm_controller.v src/top/wm_top.v"
+run_test "system_test" "$SRC_FILES" "tb/system/wm_system_tb.v"
 
 echo ""
 echo "========================================="
 echo "Test Results: $PASS passed, $FAIL failed"
 echo "========================================="
+
+# Exit with failure if any tests failed
+exit $FAIL
 ```
 
 ## 8. Test Reporting Template

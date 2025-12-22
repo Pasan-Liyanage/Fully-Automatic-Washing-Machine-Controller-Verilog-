@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # Washing Machine Controller - Simulation Script
 # This script compiles and runs Verilog simulations using Icarus Verilog
