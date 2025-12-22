@@ -392,11 +392,13 @@ run_test() {
     echo -e "${YELLOW}Running $test_name...${NC}"
     
     # Compile
-    if iverilog -o ${SIM_DIR}/${test_name}_test $src_files $tb_file 2>&1 | tee ${SIM_DIR}/logs/${test_name}_compile.log; then
+    iverilog -o ${SIM_DIR}/${test_name}_test $src_files $tb_file 2>&1 | tee ${SIM_DIR}/logs/${test_name}_compile.log
+    if [ ${PIPESTATUS[0]} -eq 0 ]; then
         echo -e "${GREEN}✓ Compilation successful${NC}"
         
         # Simulate
-        if vvp ${SIM_DIR}/${test_name}_test 2>&1 | tee ${SIM_DIR}/logs/${test_name}_sim.log; then
+        vvp ${SIM_DIR}/${test_name}_test 2>&1 | tee ${SIM_DIR}/logs/${test_name}_sim.log
+        if [ ${PIPESTATUS[0]} -eq 0 ]; then
             echo -e "${GREEN}✓ Simulation successful${NC}"
             echo -e "  Waveform: ${SIM_DIR}/waves/${test_name}_tb.vcd\n"
         else
