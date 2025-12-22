@@ -4,10 +4,16 @@ This repository contains the complete design, Verilog HDL code, simulation testb
 
 ## 🚀 Quick Start
 
-**New to this project?** Start here:
-1. **Read**: [GETTING_STARTED.md](GETTING_STARTED.md) - Complete guide for beginners
-2. **Follow**: [DEVELOPMENT.md](DEVELOPMENT.md) - Step-by-step development workflow
-3. **Test**: [docs/testplan/test_matrix.md](docs/testplan/test_matrix.md) - Testing strategy and test cases
+**👉 NEW TO THIS PROJECT? START HERE: [START_HERE.md](START_HERE.md) 👈**
+
+This guide will walk you through everything you need to know!
+
+### Complete Documentation Guide:
+1. **[START_HERE.md](START_HERE.md)** - 🎯 Project overview and your action plan
+2. **[GETTING_STARTED.md](GETTING_STARTED.md)** - 📖 Complete beginner's guide  
+3. **[DEVELOPMENT.md](DEVELOPMENT.md)** - 🛠️ Step-by-step development workflow
+4. **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)** - ⚡ Code templates and quick commands
+5. **[Test Matrix](docs/testplan/test_matrix.md)** - ✅ Testing strategy and test cases
 
 ## Features
 - Modular Verilog implementation of the washing machine controller
