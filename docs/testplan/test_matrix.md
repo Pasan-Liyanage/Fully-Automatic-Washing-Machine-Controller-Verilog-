@@ -209,9 +209,9 @@ run_test() {
     echo "Running $test_name..."
     
     # Compile
-    if iverilog -o sim/$test_name $src_files $tb_file; then
+    if iverilog -o "sim/$test_name" $src_files "$tb_file"; then
         # Simulate
-        if vvp sim/$test_name; then
+        if vvp "sim/$test_name"; then
             ((PASS++))
             echo "✓ $test_name PASSED"
         else
