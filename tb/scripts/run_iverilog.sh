@@ -32,11 +32,13 @@ run_test() {
     echo -e "${YELLOW}Running ${test_name}...${NC}"
     
     # Compile
-    if iverilog -o ${SIM_DIR}/${test_name}_test $src_files $tb_file 2>&1 | tee ${SIM_DIR}/logs/${test_name}_compile.log; then
+    iverilog -o ${SIM_DIR}/${test_name}_test $src_files $tb_file 2>&1 | tee ${SIM_DIR}/logs/${test_name}_compile.log
+    if [ ${PIPESTATUS[0]} -eq 0 ]; then
         echo -e "${GREEN}  ✓ Compilation successful${NC}"
         
         # Simulate
-        if vvp ${SIM_DIR}/${test_name}_test 2>&1 | tee ${SIM_DIR}/logs/${test_name}_sim.log; then
+        vvp ${SIM_DIR}/${test_name}_test 2>&1 | tee ${SIM_DIR}/logs/${test_name}_sim.log
+        if [ ${PIPESTATUS[0]} -eq 0 ]; then
             echo -e "${GREEN}  ✓ Simulation successful${NC}"
             
             # Check if VCD file was generated
@@ -109,9 +111,8 @@ if check_file "${SRC_DIR}/timer/wm_timer.v" && \
    check_file "${SRC_DIR}/top/wm_top.v" && \
    check_file "${TB_DIR}/system/wm_system_tb.v"; then
     ((TOTAL_TESTS++))
-    if run_test "system" \
-        "${SRC_DIR}/timer/wm_timer.v ${SRC_DIR}/controller/wm_controller.v ${SRC_DIR}/top/wm_top.v" \
-        "${TB_DIR}/system/wm_system_tb.v"; then
+    SRC_FILES="${SRC_DIR}/timer/wm_timer.v ${SRC_DIR}/controller/wm_controller.v ${SRC_DIR}/top/wm_top.v"
+    if run_test "system" "$SRC_FILES" "${TB_DIR}/system/wm_system_tb.v"; then
         ((PASSED_TESTS++))
     else
         ((FAILED_TESTS++))
