@@ -21,8 +21,8 @@ echo -e "${BLUE}  Washing Machine Controller Simulation${NC}"
 echo -e "${BLUE}================================================${NC}\n"
 
 # Create directories if they don't exist
-mkdir -p ${SIM_DIR}/logs
-mkdir -p ${SIM_DIR}/waves
+mkdir -p "${SIM_DIR}/logs"
+mkdir -p "${SIM_DIR}/waves"
 
 # Function to run a test
 run_test() {
